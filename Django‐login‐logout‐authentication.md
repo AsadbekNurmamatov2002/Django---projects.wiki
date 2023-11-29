@@ -115,33 +115,33 @@ __mulogin>forms.py__
 >               raise forms.ValidationError('Passwor o\'xshashemas!')
 >            return  cd['password2']
 __mulogin>views.py__
->    from django.shortcuts import render,redirect
->    from django.http import HttpResponse
->    from django.contrib.auth import authenticate, login,logout
->    from .forms import LoginForm, UserRegistrForm
->    def Registr(request):
->        if request.method=='POST':
->            user_form=UserRegistrForm(request.POST)
->            if user_form.is_valid():
->                naw_user= user_form.save(commit=False)
->                naw_user=user_form.set_password(
->                    user_form.cleaned_data['password']
->                )
->                naw_user.save()
->                login(request, naw_user)
->                return render(request, 'register_done.html', {'naw_user':naw_user})
->            
->        else:
->            user_form=UserRegistrForm()
->        return render(request, 'registr.html',{'user_form':user_form})
+>      from django.shortcuts import render,redirect
+>      from django.http import HttpResponse
+>      from django.contrib.auth import authenticate, login,logout
+>      from .forms import LoginForm, UserRegistrForm
+>      def Registr(request):
+>          if request.method=='POST':
+>              user_form=UserRegistrForm(request.POST)
+>              if user_form.is_valid():
+>                  naw_user= user_form.save(commit=False)
+>                  naw_user=user_form.set_password(
+>                      user_form.cleaned_data['password']
+>                  )
+>                  naw_user.save()
+>                  login(request, naw_user)
+>                  return render(request, 'register_done.html', {'naw_user':naw_user})
+>              
+>          else:
+>              user_form=UserRegistrForm()
+>          return render(request, 'registr.html',{'user_form':user_form})
 
 __mylogin>urls.py__
 
->    from django.urls import path
->    from .views import user_login, Registr, logout_user
->    
->    urlpatterns=[
->        path('login/',user_login, name='user_login'),
->        path('registr/',Registr, name='registr'),
->        path('logout/',logout_user, name='logout'),
->    ]
+>      from django.urls import path
+>      from .views import user_login, Registr, logout_user
+>      
+>      urlpatterns=[
+>          path('login/',user_login, name='user_login'),
+>          path('registr/',Registr, name='registr'),
+>          path('logout/',logout_user, name='logout'),
+>      ]
