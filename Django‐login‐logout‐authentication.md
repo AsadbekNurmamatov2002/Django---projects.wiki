@@ -15,12 +15,40 @@
 >        'mylogin.Apps.MyloginConfig',
 >      ] 
 
+>     LOGIN_REDIRECT_URL = 'dashboard'
+>     LOGIN_URL = 'login'
+>     LOGOUT_URL = 'logout'
+dashboard, login, logout lar bular (myalogin>urls.py) ichidagi url nome shu name ga nima yozgan bo'lsak shuni shu yerga quyamiz misol uchun.
+>      urlpatterns = [
+>       path('login/', auth_views.LoginView.as_view(), name='login'),
+>       path('logout/', auth_views.LogoutView.as_view(), name='logout'),
+>       path('', views.dashboard, name='dashboard'),
+>      ]
+        __ LOGIN_REDIRECT_URL__ Muvaffaqiyatli logindan keyin foydalanuvchini qaysi URL manziliga yo'naltirish kerakligini Djangoga aytadi
+           agar so'rovda keyingi parametr mavjud bo'lmasa
+
+         __LOGIN_URL__ Foydalanuvchini tizimga kirishga yoʻnaltirish uchun URL manzili (masalan, login_required yordamida koʻrishlar
+         dekorativ)
+          __LOGOUT_URL__ Foydalanuvchini tizimdan chiqishga yoʻnaltirish uchun URL
+
 >      from django.urls import path, include
 >
 >      urlpatterns = [
 >       path('admin/', admin.site.urls),
 >       path('',include('mylogin.urls')),
 >      ]
+
+
+Biz ushbu bo'limni foydalanuvchilarga kirishga ruxsat berish uchun Django autentifikatsiya tizimidan foydalanib boshlaymiz
+. Biz foydalanuvchi tizimga kirish uchun quyidagi amallarni bajaradigan ko'rinish yaratamiz:
+- Foydalanuvchiga kirish formasini taqdim eting
+- Shaklni yuborgan foydalanuvchi tomonidan taqdim etilgan foydalanuvchi nomi va parolni oling
+- Ma'lumotlar bazasida saqlangan ma'lumotlarga nisbatan foydalanuvchini autentifikatsiya qilish
+- Foydalanuvchining faolligini tekshiring
+- Foydalanuvchini veb-saytga kiriting va autentifikatsiya qilingan seansni boshlang
+Biz kirish formasini yaratishdan boshlaymiz.
+Hisob ilovalari katalogida yangi forms.py faylini yarating va unga quyidagi qatorlarni qo'shing
+
 
 __mylogin>forms.py__
 
@@ -99,21 +127,21 @@ __mylogin>urls.py__
 
 ### Authenticate
 __mulogin>forms.py__
->    from django import forms
->    from django.contrib.auth.models import User
+>      from django import forms
+>      from django.contrib.auth.models import User
 >
->    class UserRegistrForm(forms.ModelForm):
->        password=forms.CharField(label='password', widget=forms.PasswordInput)
->        password2=forms.CharField(label='password tekshiring', widget=forms.PasswordInput)
->        class Meta:
->            model=User
->            fields=['username', 'first_name', 'email']
+>      class UserRegistrForm(forms.ModelForm):
+>          password=forms.CharField(label='password', widget=forms.PasswordInput)
+>          password2=forms.CharField(label='password tekshiring', widget=forms.PasswordInput)
+>          class Meta:
+>              model=User
+>              fields=['username', 'first_name', 'email']
 >
->        def clean_password2(self):
->            cd =self.changed_data
->            if cd['password']!=cd['pasword2']:
->               raise forms.ValidationError('Passwor o\'xshashemas!')
->            return  cd['password2']
+>          def clean_password2(self):
+>              cd =self.changed_data
+>              if cd['password']!=cd['pasword2']:
+>                 raise forms.ValidationError('Passwor o\'xshashemas!')
+>              return  cd['password2']
 __mulogin>views.py__
 >      from django.shortcuts import render,redirect
 >      from django.http import HttpResponse
